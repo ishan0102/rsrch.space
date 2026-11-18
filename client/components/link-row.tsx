@@ -21,11 +21,11 @@ export function LinkRow({ title, created, link, onDomainClick }: LinkRowProps) {
   };
 
   return (
-    <div className="flex items-start justify-between py-1 gap-4">
+    <div className="relative flex items-start justify-between py-1 gap-4">
       <a
         href={link}
         target="_blank"
-        className="flex items-start gap-2 min-w-0 group flex-1"
+        className="flex items-start gap-2 min-w-0 group flex-1 after:absolute after:inset-0"
       >
         <span className="mt-1 flex-shrink-0">
           <Favicon domain={domain} />
@@ -37,7 +37,7 @@ export function LinkRow({ title, created, link, onDomainClick }: LinkRowProps) {
       <div className="flex items-center gap-3 flex-shrink-0">
         <button
           onClick={handleDomainClick}
-          className="hidden sm:block text-xs text-gray-500 dark:text-gray-500 hover:text-primary dark:hover:text-primary"
+          className="relative z-10 hidden sm:block text-xs text-gray-500 dark:text-gray-500 hover:text-primary dark:hover:text-primary"
         >
           {baseDomain}
         </button>
