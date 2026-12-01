@@ -22,7 +22,7 @@ async function getBatch(batch: number) {
     },
   });
   const { data, error } = await db
-    .from("engblogs_posts")
+    .from("engblogs_article_links")
     .select("title,link,published_at")
     .order("published_at", { ascending: false, nullsFirst: false })
     .order("id", { ascending: false })
