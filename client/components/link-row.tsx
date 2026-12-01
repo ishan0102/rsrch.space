@@ -5,7 +5,7 @@ import { getDomain, getBaseDomain, formatDate } from "@/lib/utils";
 
 interface LinkRowProps {
   title: string;
-  created: string;
+  created: string | null;
   link: string;
   onDomainClick?: (domain: string) => void;
 }
@@ -21,7 +21,7 @@ export function LinkRow({ title, created, link, onDomainClick }: LinkRowProps) {
   };
 
   return (
-    <div className="relative flex items-start justify-between py-1 gap-4">
+    <div className="relative isolate flex items-start justify-between py-1 gap-4">
       <a
         href={link}
         target="_blank"
@@ -42,7 +42,7 @@ export function LinkRow({ title, created, link, onDomainClick }: LinkRowProps) {
           {baseDomain}
         </button>
         <p className="font-berkeley text-gray-500 dark:text-gray-500 text-sm whitespace-nowrap">
-          {formatDate(created)}
+          {created ? formatDate(created) : ""}
         </p>
       </div>
     </div>

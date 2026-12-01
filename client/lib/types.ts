@@ -1,6 +1,6 @@
 export interface Entry {
   url: string;
-  notion_timestamp: string;
+  notion_timestamp: string | null;
   title: string;
 }
 

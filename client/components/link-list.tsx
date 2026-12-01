@@ -73,16 +73,16 @@ export function LinkList({
 
   return (
     <>
-      {visibleEntries.map((entry, index) => (
+      {visibleEntries.map((entry) => (
         <LinkRow
-          key={index}
+          key={`${entry.url}-${entry.notion_timestamp}`}
           title={entry.title}
           created={entry.notion_timestamp}
           link={transformArxivUrl(entry.url)}
           onDomainClick={onDomainClick}
         />
       ))}
-      {visibleCount < filteredEntries.length && <div ref={sentinelRef} aria-hidden />}
+      {visibleCount < filteredEntries.length && <div ref={sentinelRef} className="h-px" aria-hidden />}
     </>
   );
 }

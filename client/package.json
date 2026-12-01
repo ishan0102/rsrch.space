@@ -31,5 +31,6 @@
     "prettier-plugin-tailwindcss": "^0.6.11",
     "tailwindcss": "^3",
     "typescript": "^5.9.3"
-  }
+  },
+  "packageManager": "bun@1.2.16"
 }
